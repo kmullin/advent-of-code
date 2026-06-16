@@ -16,11 +16,6 @@ import (
 
 const InputFilename = "input.txt"
 
-func init() {
-	log.Logger = log.Output(zerolog.ConsoleWriter{Out: os.Stderr})
-	zerolog.SetGlobalLevel(zerolog.InfoLevel)
-}
-
 func readReadme() string {
 	b, err := os.ReadFile("README.md")
 	if err != nil {
@@ -33,6 +28,9 @@ type ProblemRunner func([]byte) (any, error)
 
 // NewCmd returns a new command for advent of code
 func NewCmd(year, day int, funcs ...ProblemRunner) *cobra.Command {
+	log.Logger = log.Output(zerolog.ConsoleWriter{Out: os.Stderr})
+	zerolog.SetGlobalLevel(zerolog.InfoLevel)
+
 	var flags struct {
 		inputFilename string
 	}
@@ -110,5 +108,6 @@ func NewCmd(year, day int, funcs ...ProblemRunner) *cobra.Command {
 
 	rootCmd.PersistentFlags().BoolP("verbose", "v", false, "Debug logging")
 	rootCmd.PersistentFlags().StringVarP(&flags.inputFilename, "input-file", "f", InputFilename, "File with input data")
+
 	return rootCmd
 }
