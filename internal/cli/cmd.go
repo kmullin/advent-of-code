@@ -37,6 +37,7 @@ func NewCmd(year, day int, funcs ...ProblemRunner) *cobra.Command {
 		inputFilename string
 	}
 	var inputData []byte
+	var config Config
 
 	runPart := func(p int, f ProblemRunner) error {
 		a, err := f(bytes.Clone(inputData))
@@ -54,7 +55,8 @@ func NewCmd(year, day int, funcs ...ProblemRunner) *cobra.Command {
 		SilenceUsage:  true,
 		SilenceErrors: true,
 		PersistentPreRunE: func(cmd *cobra.Command, _ []string) error {
-			config, err := initConfig(cmd)
+			var err error
+			config, err = initConfig(cmd)
 			if err != nil {
 				return fmt.Errorf("unable to init config: %w", err)
 			}
@@ -85,7 +87,7 @@ func NewCmd(year, day int, funcs ...ProblemRunner) *cobra.Command {
 			log.Info().Msgf("Advent of Code %v day %02v", year, day)
 			return nil
 		},
-		RunE: func(cmd *cobra.Command, args []string) error {
+		RunE: func(_ *cobra.Command, _ []string) error {
 			for i, f := range funcs {
 				if err := runPart(i+1, f); err != nil {
 					return err
@@ -95,18 +97,29 @@ func NewCmd(year, day int, funcs ...ProblemRunner) *cobra.Command {
 		},
 	}
 
+	// add helper subcommands
 	for i, f := range funcs {
 		p := i + 1
 		cmd := &cobra.Command{
 			Use:     fmt.Sprintf("part%v", p),
 			Short:   fmt.Sprintf("Run part%v", p),
 			Aliases: strings.Split(fmt.Sprintf("p%v,%v", p, p), ","),
-			RunE: func(cmd *cobra.Command, args []string) error {
+			RunE: func(_ *cobra.Command, _ []string) error {
 				return runPart(p, f)
 			},
 		}
 		rootCmd.AddCommand(cmd)
 	}
+	dumpConfigCmd := &cobra.Command{
+		Use:     "dump-config",
+		Short:   "Dump config information",
+		Aliases: []string{"config"},
+		Run: func(_ *cobra.Command, _ []string) {
+			fmt.Printf("Config Dir: %v\n", config.configDir)
+			fmt.Printf("Cache Dir: %v\n", config.cacheDir)
+		},
+	}
+	rootCmd.AddCommand(dumpConfigCmd)
 
 	rootCmd.PersistentFlags().BoolP("verbose", "v", false, "Debug logging")
 	rootCmd.PersistentFlags().StringVarP(&flags.inputFilename, "input-file", "f", InputFilename, "File with input data")
