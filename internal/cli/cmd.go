@@ -110,6 +110,17 @@ func NewCmd(year, day int, funcs ...ProblemRunner) *cobra.Command {
 		}
 		rootCmd.AddCommand(cmd)
 	}
+
+	dumpInputCmd := &cobra.Command{
+		Use:     "dump-input",
+		Short:   "Dump input text",
+		Aliases: []string{"config"},
+		Run: func(_ *cobra.Command, _ []string) {
+			fmt.Printf("%s\n", inputData)
+		},
+	}
+	rootCmd.AddCommand(dumpInputCmd)
+
 	dumpConfigCmd := &cobra.Command{
 		Use:     "dump-config",
 		Short:   "Dump config information",
