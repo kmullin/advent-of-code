@@ -6,7 +6,8 @@ import (
 )
 
 func part1(b []byte) (any, error) {
-	return 0, nil
+	log.Info().Str("b", string(b)).Int("len", len(b)).Msg("start")
+	return 1, nil
 }
 
 func part2(b []byte) (any, error) {
