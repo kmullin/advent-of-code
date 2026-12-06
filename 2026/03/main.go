@@ -1,13 +1,22 @@
 package main
 
 import (
+	"bytes"
+
 	"github.com/kmullin/advent-of-code/internal/cli"
+	"github.com/kmullin/advent-of-code/internal/common"
 	"github.com/rs/zerolog/log"
 )
 
 func part1(b []byte) (any, error) {
-	log.Info().Str("b", string(b)).Int("len", len(b)).Msg("start")
-	return 1, nil
+	b = bytes.TrimSpace(b)
+	grid, err := common.NewGrid(b)
+	if err != nil {
+		return 0, err
+	}
+	edges := grid.Edges(common.Coord{X: 2, Y: 3}, false)
+	log.Info().Interface("edges", edges).Msg("")
+	return 0, nil
 }
 
 func part2(b []byte) (any, error) {
