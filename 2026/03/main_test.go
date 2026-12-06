@@ -14,49 +14,49 @@ func TestPart1(t *testing.T) {
 	}{
 		// contain 1 square
 		{
-			grid:            []byte("#...#\n.....\n.....\n.....\n#...#"), // does not have newline at the end
+			grid:            []byte("#...#\n.....\n.....\n.....\n#...#"),
 			expectedSquares: 1,
 		},
 		{
-			grid:            []byte(".#..#\n.....\n.....\n.#..#\n....."), // does not have newline at the end
+			grid:            []byte(".#..#\n.....\n.....\n.#..#\n....."),
 			expectedSquares: 1,
 		},
 		{
-			grid:            []byte(".....\n.....\n.##..\n.##..\n....."), // does not have newline at the end
+			grid:            []byte(".....\n.....\n.##..\n.##..\n....."),
 			expectedSquares: 1,
 		},
 		{
-			grid:            []byte("#.###\n.##.#\n##.##\n.#.#.\n.##.#"), // does not have newline at the end
+			grid:            []byte("#.###\n.##.#\n##.##\n.#.#.\n.##.#"),
 			expectedSquares: 1,
 		},
 
 		// contain 2 squares
 		{
-			grid:            []byte("#..#\n.##.\n.##.\n#..#"), // does not have newline at the end
+			grid:            []byte("#..#\n.##.\n.##.\n#..#"),
 			expectedSquares: 2,
 		},
 		{
-			grid:            []byte("#...#\n.....\n..#.#\n.....\n#.#.#"), // does not have newline at the end
+			grid:            []byte("#...#\n.....\n..#.#\n.....\n#.#.#"),
 			expectedSquares: 2,
 		},
 		{
-			grid:            []byte("#...#..\n.......\n..#...#\n#...#..\n.......\n..#...#"), // does not have newline at the end
+			grid:            []byte("#...#..\n.......\n..#...#\n#...#..\n.......\n..#...#"),
 			expectedSquares: 2,
 		},
 		{
-			grid:            []byte(".##..\n.##.#\n.....\n#.##.\n..##."), // does not have newline at the end
+			grid:            []byte(".##..\n.##.#\n.....\n#.##.\n..##."),
 			expectedSquares: 2,
 		},
 
 		// contains 5 squares
 		{
-			grid:            []byte("#.#.#\n.....\n#.#.#\n.....\n#####"), // does not have newline at the end
+			grid:            []byte("#.#.#\n.....\n#.#.#\n.....\n#####"),
 			expectedSquares: 5,
 		},
 
 		// contains 30 squares
 		{
-			grid:            []byte("#####\n#####\n#####\n#####\n#####"), // does not have newline at the end
+			grid:            []byte("#####\n#####\n#####\n#####\n#####"),
 			expectedSquares: 30,
 		},
 	}
